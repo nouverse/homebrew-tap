@@ -1,0 +1,41 @@
+# Checks the casks with Homebrew's own tools on a Mac, on every change: `brew style` and `brew audit --cask`.
+# The nouride-home cask is also changed by nouverse/nouride-home's Release workflow, and is checked here after it.
+name: Audit
+
+on:
+  push:
+    branches: [main]
+    paths: ["Casks/**", ".github/workflows/audit.yml"]
+  pull_request:
+    paths: ["Casks/**", ".github/workflows/audit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  casks:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_FROM_API: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: This checkout as the tap
+        run: |
+          taps="$(brew --repository)/Library/Taps/nouverse"
+          mkdir -p "$taps"
+          rm -rf "$taps/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          # Homebrew loads no code from a tap that is not its own until it is trusted (Tap Trust, Homebrew 6.0.0+).
+          brew trust nouverse/tap
+
+      - name: Style
+        run: brew style Casks/*.rb
+
+      - name: Audit
+        run: |
+          for f in Casks/*.rb; do
+            brew audit --cask "nouverse/tap/$(basename "$f" .rb)"
+          done
