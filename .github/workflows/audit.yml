@@ -28,6 +28,8 @@ jobs:
           mkdir -p "$taps"
           rm -rf "$taps/homebrew-tap"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          # Homebrew loads no code from a tap that is not its own until it is trusted (Tap Trust, Homebrew 6.0.0+).
+          brew trust nouverse/tap
 
       - name: Style
         run: brew style Casks/*.rb
