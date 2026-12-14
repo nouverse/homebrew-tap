@@ -1,6 +1,6 @@
 cask "nouride-home" do
-  version "0.2.3"
-  sha256 "d6d154c17c2bd3cc897688ba823861c6fc1d819c5cb3d61f47eb73ebe5e16799"
+  version "0.2.4"
+  sha256 "4ecd6fb88fab70e3402adb13afeef4eadde3942a579dafda6595ced69581390c"
 
   url "https://github.com/nouverse/nouride-home/releases/download/v#{version}/nouride-home-#{version}.dmg"
   name "Nouride Home"
@@ -12,6 +12,7 @@ cask "nouride-home" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "Nouride Home.app"
