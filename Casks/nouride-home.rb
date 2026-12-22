@@ -1,6 +1,6 @@
 cask "nouride-home" do
-  version "0.2.4"
-  sha256 "4ecd6fb88fab70e3402adb13afeef4eadde3942a579dafda6595ced69581390c"
+  version "0.2.5"
+  sha256 "6edd6f2d19ee47fd6aaef06d1fe2b58690679618f844d10741f4f24e5b8a3af8"
 
   url "https://github.com/nouverse/nouride-home/releases/download/v#{version}/nouride-home-#{version}.dmg"
   name "Nouride Home"
